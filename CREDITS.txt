@@ -1,0 +1,30 @@
+■ 差し替えた背景に使った素材
+Poly Haven（https://polyhaven.com/）の360度写真・質感画像。すべて CC0（表記も許可も不要）です。
+　雪原・雪原2　passendorf_snow
+　荒れ地　　　 dry_field
+　岩　　　　　 goegap
+　岩2　　　　　drakensberg_solitary_mountain
+　岩3　　　　　marble_cliff_03
+　曇空　　　　 kloofendal_overcast_puresky
+　曇空2・地獄っぽい2　overcast_soil_puresky
+　空3　　　　　sunflowers_puresky
+　青い森　　　 misty_pines
+　朝方　　　　 qwantani_dusk_2_puresky
+そのほかの差し替え背景（街・工場・遊園地・山・草原・空・海など）は、3Dとプログラムで新しく作ったものです。
+
+■ 足場・木・草に使った素材
+Poly Haven の質感画像と3Dモデル。すべて CC0（表記も許可も不要）です。
+　質感　asphalt_02、bark_brown_02、brown_mud_rocks_01、brown_planks_03、castle_brick_02_red、clean_asphalt、coast_sand_01、concrete_layers_02、concrete_wall_008、green_metal_rust、medieval_red_brick、metal_plate、metal_plate_02、monastery_stone_floor、mossy_rock、rock_wall_08、snow_02、stone_brick_wall_001、white_sandstone_bricks_03、wood_planks
+　3Dモデル　fir_tree_01、island_tree_01、tree_small_02、jacaranda_tree、fern_02、shrub_02、boulder_01
+雪・雨・霧・木の葉・火の粉と、矢印やトゲなどの仕掛けブロックは、新しく作ったものです。
+
+■ 拡大に使ったもの
+Real-ESRGAN（realesr-general-x4v3）　BSD 3-Clause　Copyright (c) 2021, Xintao Wang
+https://github.com/xinntao/Real-ESRGAN
+
+■ 音
+libopus 1.5.2　BSD　https://github.com/xiph/opus
+「月時計～ルナ・ダイアル」（MIDI）は、前の版の録音をそのまま使っています（TimGM6mb.sf2／TinySoundFont）。
+
+■ タイトルメニューの書体
+Reggae One (SIL Open Font License 1.1)  https://github.com/fontworks-fonts/Reggae
