@@ -1,5 +1,5 @@
 // 画面本体(index.html等)を控えておき、通信が無いときも起動できるようにする。素材(data/NN.js)はページ側が保存する
-const V='yaiba2hd-app-86e1ff1abd';
+const V='yaiba2hd-app-3fd79166ac';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('yaiba2hd-app')&&k!==V)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('/data/')||u.pathname.startsWith('/api'))return;
