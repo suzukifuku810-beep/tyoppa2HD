@@ -124,17 +124,14 @@ table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid 
 <label><span>BGM音量</span><input type="range" min="0" max="100" data-c="bgm"><output></output></label>
 <label><span>効果音・ボイス音量</span><input type="range" min="0" max="100" data-c="se"><output></output></label>
 <label><span>画質（変更すると再起動します）</span><select id="qsel"><option value="3">最高　1920×1440</option><option value="2">標準　1280×960（スマホ推奨）</option><option value="1">軽量　640×480</option></select></label>
-<label><span>足場をつながった地形で描く</span><input type="checkbox" data-c="terr"></label>
-<label><span>天気・火の粉の演出</span><input type="checkbox" data-c="wx"></label>
-<label><span>背景を上下にも動かす</span><input type="checkbox" data-c="par"></label>
+<label><span>エフェクト効果の有効化<small style="display:block;opacity:.7;line-height:1.5;margin-top:2px">（不具合が出る場合、チェックを外してください。アクエディ時代のエフェクト表示に戻ります。）</small></span><input type="checkbox" data-c="fx"></label>
 <label><span>拡大方法</span><select data-c="sharp"><option value="1">くっきり（推奨）</option><option value="0">なめらか</option><option value="2">ドットそのまま</option></select></label>
 <label><span>FPSを表示</span><input type="checkbox" data-c="fps"></label>
-<label><span>下の余白（スマホ）</span><input type="range" min="0" max="150" step="5" data-c="gap"><output></output></label>
 <div class="row"><button class="b" id="fs">全画面 切り替え</button><button class="b" id="reset">タイトルに戻る</button></div>
 <h2>タッチパネル</h2>
 <label><span>ボタンの大きさ</span><input type="range" min="60" max="150" data-c="size"><output></output></label>
 <label><span>ボタンの濃さ</span><input type="range" min="10" max="100" data-c="alpha"><output></output></label>
-<label><span>押したとき振動（対応端末のみ）</span><input type="checkbox" data-c="vib"></label>
+<label><span>タッチ時の振動</span><input type="checkbox" data-c="vib"></label>
 <div class="row"><button class="b" id="posedit">ボタン配置を動かす</button><button class="b" id="posreset">配置を初期化</button></div>
 <h2>ゲームパッド（XInput対応・項目を選んでからパッドのボタンを押す）</h2><label><span>スティックの遊び</span><input type="range" min="15" max="80" step="5" data-c="dz"><output></output></label><div id="padcfg"></div><div class="row"><button class="b" id="padreset">初期設定に戻す</button></div>
 <h2>セーブデータ</h2><div class="row"><button class="b" id="exp">ファイルに書き出す</button><label class="b" style="min-height:0">読み込む<input type="file" id="impf" accept=".json,application/json" hidden></label></div>
@@ -161,8 +158,9 @@ const $=s=>document.querySelector(s),FILE=location.protocol==='file:';
 const B=document.body,cv=$('#cv');
 // ───────── 設定 ─────────
 const MOBILE=matchMedia('(pointer:coarse)').matches||/iPad|iPhone|Android|Mobile/i.test(navigator.userAgent);
-const DEF={gap:0,bgm:80,se:80,size:100,alpha:55,vib:1,sharp:1,fps:0,terr:1,wx:1,par:1,edge:1,dz:45,q:MOBILE?2:3,pos:{},pad:null,keys:null};
+const DEF={gap:0,bgm:80,se:80,size:100,alpha:55,vib:1,sharp:1,fps:0,fx:1,terr:1,wx:1,par:1,fxt:1,edge:1,dz:45,q:MOBILE?2:3,pos:{},pad:null,keys:null};
 let CFG;try{CFG=Object.assign({},DEF,JSON.parse(localStorage.getItem('yaiba2hd_cfg')||'{}'))}catch(e){CFG=Object.assign({},DEF)}
+const fxAll=()=>{CFG.terr=CFG.wx=CFG.par=CFG.fxt=CFG.fx?1:0};fxAll();CFG.gap=0; // 演出の設定は1つにまとめた (前の版で別々に切った値は引きつがない)
 const K=[1,2,3].includes(CFG.q)?CFG.q:3; // 描画倍率 (640x480のK倍)。変更は再起動後に反映
 const saveCfg=()=>{try{localStorage.setItem('yaiba2hd_cfg',JSON.stringify(CFG))}catch(e){}};
 // ───────── 素材読み込み (data-NN.bin に数MBずつまとめてある。Range要求には頼らない) ─────────
@@ -1832,7 +1830,7 @@ const setEl=$('#set');
 function openSet(){paused=true;relAll();AC&&AC.suspend();setEl.hidden=false;drawPadCfg()}
 function closeSet(){setEl.hidden=true;capture=null;paused=false;last=performance.now();AC&&running&&AC.resume();saveCfg();layout()}
 $('#gear').onclick=()=>setEl.hidden?openSet():closeSet();$('#close').onclick=closeSet;
-for(const e of setEl.querySelectorAll('[data-c]')){const k=e.dataset.c;if(e.type==='checkbox')e.checked=!!CFG[k];else e.value=CFG[k];const f=()=>{CFG[k]=e.type==='checkbox'?+e.checked:+e.value;if(e.nextElementSibling&&e.nextElementSibling.tagName==='OUTPUT')e.nextElementSibling.value=e.value;setVol();$('#fps').hidden=!CFG.fps;layout();saveCfg()};e.oninput=f;f()}
+for(const e of setEl.querySelectorAll('[data-c]')){const k=e.dataset.c;if(e.type==='checkbox')e.checked=!!CFG[k];else e.value=CFG[k];const f=()=>{CFG[k]=e.type==='checkbox'?+e.checked:+e.value;if(k==='fx')fxAll();if(e.nextElementSibling&&e.nextElementSibling.tagName==='OUTPUT')e.nextElementSibling.value=e.value;setVol();$('#fps').hidden=!CFG.fps;layout();saveCfg()};e.oninput=f;f()}
 const TN=t=>t[0]==='b'?({b0:'A',b1:'B',b2:'X',b3:'Y',b4:'LB',b5:'RB',b6:'LT',b7:'RT',b8:'BACK',b9:'START',b10:'LS押込',b11:'RS押込',b12:'十字↑',b13:'十字↓',b14:'十字←',b15:'十字→'}[t]||t):`軸${t.slice(1)}`;
 function drawPadCfg(){const d=$('#padcfg');d.innerHTML='';padMap().forEach((b,i)=>{const r=document.createElement('button');r.className='pc';const n=document.createElement('span');n.textContent=ACT[i][0];const v=document.createElement('em');v.textContent=b.map(TN).join(' , ')||'なし';r.append(n,v);r.onclick=()=>{v.textContent='押してください…';capture={armed:false,done:t=>{const m=padMap().map(x=>x.slice());m.forEach((x,j)=>{const q=x.indexOf(t);if(q>=0)x.splice(q,1)});m[i]=[t];CFG.pad=m;saveCfg();drawPadCfg()}}};d.append(r)})}
 $('#padreset').onclick=()=>{CFG.pad=null;saveCfg();drawPadCfg()};
